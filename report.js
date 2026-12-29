@@ -166,13 +166,35 @@ function select(key) {
   get('webPeak').textContent = 'Web peak · ' + time(webPeak).toFixed(2) + ' s';
   layout();
 }
+// A range request can outlast the new chart sample. Mark the old image
+// while it is waiting, without flashing the label on single-frame steps.
+let pending;
+function buffering() {
+  const badge = get('buffering');
+  clearTimeout(pending);
+  if (!badge) return;
+  if (movie.error) {
+    badge.hidden = false;
+    badge.textContent = 'Video unavailable. The measured data is still accessible below.';
+  } else if (movie.seeking || movie.readyState < 2) {
+    pending = setTimeout(() => {
+      badge.textContent = 'Loading frame ' + number.format(cursor) + '…';
+      badge.hidden = false;
+    }, 180);
+  } else {
+    badge.hidden = true;
+  }
+}
 function seek(index) {
   movie.pause();
-  movie.currentTime = (index + 0.05) / fps;
+  if (!movie.error) movie.currentTime = (index + 0.05) / fps;
   show(index);
+  buffering();
 }
 function transport() {
   const player = get('player');
+  for (const event of ['seeking', 'seeked', 'waiting', 'loadeddata', 'canplay', 'error'])
+    movie.addEventListener(event, buffering);
   const toggle = () => {
     if (movie.paused) void movie.play();
     else movie.pause();
