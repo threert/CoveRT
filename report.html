@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CoveRT · Frame explorer</title>
+    <link rel="icon" href="assets/cove.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --sand: #ffc28b;
+        --sea: #83dbdb;
+        --ink: #eef4f6;
+        --muted: #a3b6c2;
+        --line: #2b3e49;
+        --bg: #08141d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        background: radial-gradient(95% 70% at 37% 0, #122935, transparent), var(--bg);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1240px;
+        padding: 0 4vw 34px;
+        margin: auto;
+      }
+      header,
+      header a,
+      .row,
+      .top,
+      .name,
+      .metric,
+      .settings,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      .row,
+      .top,
+      .metric,
+      footer,
+      .settings {
+        justify-content: space-between;
+      }
+      header {
+        height: 83px;
+      }
+      a,
+      button {
+        font: inherit;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+      }
+      a:hover,
+      button:hover {
+        color: white;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--sea);
+        outline-offset: 4px;
+      }
+      #logo {
+        font-size: 22px;
+        font-weight: 680;
+        gap: 9px;
+        letter-spacing: -0.02em;
+      }
+      #logo img {
+        width: 28px;
+      }
+      #live {
+        color: #122230;
+        background: var(--sand);
+        font-size: 14px;
+        font-weight: 590;
+        border-radius: 100px;
+        padding: 8px 17px;
+        gap: 8px;
+      }
+      #live:hover {
+        background: #ffdaae;
+      }
+      #live svg {
+        width: 15px;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        fill: none;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3.4vw, 43px);
+        letter-spacing: -0.034em;
+        line-height: 1.24;
+        font-weight: 610;
+      }
+      h2 {
+        font-weight: 540;
+        font-size: 17px;
+        letter-spacing: 0.01em;
+      }
+      .light,
+      p,
+      footer {
+        color: var(--muted);
+      }
+      .top {
+        gap: 12px;
+        margin: 1.2vh 0 24px;
+        align-items: end;
+      }
+      .top .light {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .top b {
+        color: var(--ink);
+        font-weight: 520;
+      }
+      .top p {
+        font-size: 14px;
+        margin-top: 9px;
+      }
+      .content {
+        display: grid;
+        grid-template-columns: 2.12fr 1fr;
+        gap: clamp(20px, 3.1vw, 46px);
+        align-items: center;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+        border-radius: 13px;
+        background: #061018;
+        box-shadow: 0 0 0 1px #e8fbff10;
+        object-fit: cover;
+      }
+      .detail {
+        min-width: 0;
+      }
+      #chapter {
+        font-size: 21px;
+        font-weight: 540;
+      }
+      .clock {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .clock b {
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 560;
+      }
+      .metric {
+        padding: 1.5vh 0;
+        border-bottom: 1px solid var(--line);
+        gap: 10px;
+      }
+      .metric strong {
+        font-size: clamp(24px, 2.5vw, 36px);
+        letter-spacing: -0.038em;
+        line-height: 1.3;
+        font-weight: 530;
+      }
+      .name {
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .name:before {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        border-radius: 50%;
+        content: '';
+        background: currentColor;
+      }
+      .sand {
+        color: var(--sand);
+      }
+      .sea {
+        color: var(--sea);
+      }
+      .detail .row:first-child {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1.6vh;
+      }
+      .detail p {
+        font-size: 14px;
+        margin-top: 2.1vh;
+      }
+      .detail p strong {
+        display: block;
+        font-size: 18px;
+        font-weight: 540;
+        color: var(--ink);
+      }
+      #peak {
+        color: var(--sand);
+        margin-top: 1.8vh;
+        font-size: 14px;
+      }
+      #peak:hover {
+        text-decoration: underline;
+      }
+      .settings {
+        margin-top: 27px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        background: #122733;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 2px;
+        border: 1px solid #4562776e;
+      }
+      nav button {
+        padding: 6px 15px;
+        color: #bbcfda;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      nav [aria-pressed='true'] {
+        background: #f0ede7;
+        color: #112633;
+        font-weight: 560;
+      }
+      #graph {
+        position: relative;
+        width: 100%;
+        height: clamp(143px, 20vh, 245px);
+        margin: 14px 0 10px;
+        touch-action: pan-y;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #sample {
+        position: absolute;
+        opacity: 0.001;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        outline: none;
+        cursor: crosshair;
+      }
+      #graph:focus-within {
+        outline: 1px solid var(--sea);
+        outline-offset: 2px;
+        border-radius: 5px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        padding-top: 15px;
+        gap: 14px;
+        align-items: start;
+      }
+      footer p {
+        max-width: 760px;
+      }
+      footer a {
+        white-space: nowrap;
+        color: var(--sea);
+      }
+      footer div {
+        display: flex;
+        gap: 16px;
+      }
+      #error {
+        color: var(--sand);
+      }
+      @media (min-width: 1348px) {
+        main {
+          padding-inline: 28px;
+        }
+      }
+      @media (max-width: 950px) {
+        .content {
+          grid-template-columns: 1.86fr 1fr;
+        }
+        .metric {
+          padding: 10px 0;
+        }
+        .detail p {
+          font-size: 13px;
+        }
+        .top .light {
+          display: none;
+        }
+        .name {
+          font-size: 13px;
+        }
+        .metric strong {
+          font-size: 24px;
+        }
+        #chapter {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 780px) {
+        main {
+          padding-inline: 5vw;
+        }
+        header {
+          height: 67px;
+        }
+        #logo {
+          font-size: 20px;
+        }
+        #logo img {
+          width: 24px;
+        }
+        #live {
+          font-size: 13px;
+          padding: 6px 12px;
+        }
+        .top {
+          margin: 1vh 0 15px;
+        }
+        .top p {
+          font-size: 13px;
+        }
+        .content {
+          display: block;
+        }
+        .detail {
+          margin-top: 16px;
+        }
+        .detail .row:first-child {
+          padding-bottom: 9px;
+        }
+        .metric {
+          padding: 6px 0;
+        }
+        .detail p {
+          margin-top: 12px;
+        }
+        .detail p strong {
+          display: inline;
+          font-size: 14px;
+        }
+        .detail p strong:after {
+          content: ' · ';
+        }
+        .settings {
+          margin-top: 17px;
+        }
+        #peak {
+          margin: 9px 0 0;
+        }
+        .settings h2 {
+          font-size: 15px;
+        }
+        nav button {
+          padding: 6px 10px;
+        }
+        .name {
+          font-size: 14px;
+        }
+        .metric strong {
+          font-size: 23px;
+        }
+        footer {
+          display: block;
+        }
+        footer div {
+          margin-top: 8px;
+          flex-wrap: wrap;
+        }
+      }
+
+      #player {
+        min-width: 0;
+      }
+      #player:fullscreen {
+        background: #030a0d;
+        display: flex;
+        flex-direction: column;
+      }
+      #player:fullscreen video {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        object-fit: contain;
+      }
+      video {
+        cursor: pointer;
+      }
+      #transport {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        padding: 5px 2px 0;
+      }
+      #transport[hidden],
+      svg[hidden] {
+        display: none;
+      }
+      #transport button {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 35px;
+        border-radius: 8px;
+        color: #dde8ed;
+      }
+      #transport button:hover {
+        background: #233a49;
+      }
+      #transport button:disabled {
+        opacity: 0.4;
+      }
+      #transport button:first-child {
+        color: var(--sand);
+      }
+      #transport svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+      #transport div {
+        flex: 1;
+        color: #a3b6c2;
+        font-size: 13px;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-left: 7px;
+      }
+      #transport b {
+        font-weight: 520;
+        color: #dae6ed;
+      }
+      @media (max-width: 500px) {
+        #transport {
+          gap: 1px;
+          padding: 3px 0 0;
+        }
+        #transport button {
+          width: 34px;
+        }
+        #transport div {
+          font-size: 12px;
+          margin-left: 4px;
+        }
+        .detail {
+          margin-top: 8px;
+        }
+      }
+      @media (min-width: 960px) and (max-height: 940px) {
+        main {
+          max-width: min(1240px, 143vh);
+        }
+        header {
+          height: 65px;
+        }
+        .top {
+          margin: 1vh 0 16px;
+        }
+        h1 {
+          font-size: clamp(26px, 3.4vw, 36px);
+        }
+        .top p {
+          margin-top: 4px;
+        }
+        .settings {
+          margin-top: 13px;
+        }
+        #graph {
+          height: clamp(125px, 17vh, 170px);
+        }
+      }
+      @media (min-width: 960px) and (max-height: 780px) {
+        main {
+          max-width: 1080px;
+        }
+        .top .light {
+          display: none;
+        }
+        .top p {
+          font-size: 13px;
+        }
+        .metric {
+          padding: 10px 0;
+        }
+      }
+      @media (max-width: 420px) {
+        nav button {
+          font-size: 12px;
+          padding: 6px clamp(4px, 1.7vw, 8px);
+        }
+      }
+      .jumps { display:flex; gap:5px 18px; flex-wrap:wrap; margin-top:1.25em; }
+      #peak, #webPeak { margin:0; font-size:14px; font-weight:540; }
+      #webPeak { color: var(--sea); }
+      #webPeak:hover { text-decoration: underline; }
+      .detail p { min-height: 80px; }
+      .metric strong { font-variant-numeric: tabular-nums; }
+      #sceneLinks { display:flex; align-items:center; gap:22px; color:var(--muted); font-size:14px; }
+      #sceneLinks a:hover { text-decoration: underline; }
+      #live[aria-disabled=true] { opacity:.56; cursor:default; }
+      header, .top { flex-wrap:wrap; }
+      .top .light { white-space:normal; }
+      footer div { flex-wrap:wrap; }
+      #transport div { white-space:nowrap; }
+      #transport button { flex-shrink:0; }
+      @media (max-width:780px) {
+        .detail p { min-height:0; }
+        .jumps { margin-top: 11px; }
+        #peak,#webPeak { font-size:13px; }
+        #sceneLinks { gap:12px; }
+      }
+      @media (max-width:625px) {
+        header { height:auto; padding: 17px 0 14px; gap:12px; }
+        #sceneLinks { width:100%; order:3; gap:21px; font-size:13px; }
+        #transport div { font-size:12px; }
+        #transport button { width:30px; }
+        .top .light { display:none; }
+        nav { width:100%; justify-content:space-between; }
+        nav button { flex:1 1 auto; white-space:nowrap; padding:6px 6px; }
+      }
+      @media(max-width:365px) {
+        #live { font-size:12px; padding:6px 9px; }
+        #transport button { width:25px; }
+        nav button { padding:6px 3px; font-size:11px; }
+        .jumps {gap:4px 12px}
+        #webPeak, #peak {font-size:12px}
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a id="logo" href="./"><img alt="" src="assets/cove.svg" />CoveRT</a>
+        <div id="sceneLinks"><a href="https://github.com/threert/CoveRT">Source code</a><a href="threert://github.com/threert/CoveRT">Open in ThreeRT</a></div>
+        <a id="live" href="./"
+          >Open live view<svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" /></svg
+        ></a>
+      </header>
+      <section class="top">
+        <div>
+          <h1>Triangles per frame</h1>
+          <p>Compare the native and browser renders of the same Three.js scene, frame by frame.</p>
+        </div>
+        <div class="light"><b>9,301</b> instances · <b>3,675,958,927</b> source triangles</div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <div class="content">
+        <div id="player">
+          <video
+            id="movie" poster="cover.jpg"
+            controls
+            playsinline
+            preload="auto"
+            src="tour.mp4"
+            aria-label="CoveRT native render, 30 seconds with English captions and music"
+          ></video>
+          <div id="transport" role="group" aria-label="Film controls" hidden>
+            <button id="run" title="Play or pause (Space)" aria-label="Play">
+              <svg id="playIcon" viewBox="0 0 20 20"><path d="M4 2v16l14-8z" /></svg
+              ><svg id="pauseIcon" viewBox="0 0 20 20" hidden><path d="M4 2h4v16H4zm8 0h4v16h-4z" /></svg>
+            </button>
+            <button id="back" title="Previous frame" aria-label="Previous frame">
+              <svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zm15 0L6 10l11 7z" /></svg>
+            </button>
+            <button id="next" title="Next frame" aria-label="Next frame">
+              <svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l11 7-11 7z" /></svg>
+            </button>
+            <div>Frame <b id="index">0</b> / 1,799</div>
+            <button id="mute" title="Sound" aria-label="Mute">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 8h5l6-5v18l-6-5H2z" />
+                <g stroke="currentColor" stroke-width="1.9" fill="none">
+                  <path id="waves" d="M16 7q4 5 0 10m3-13q6 8 0 16" />
+                  <path id="silent" d="m16 9 6 6m0-6-6 6" />
+                </g>
+              </svg>
+            </button>
+            <button id="full" title="Full screen" aria-label="Full screen">
+              <svg viewBox="0 0 20 20">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="detail">
+          <div class="row">
+            <h2 id="chapter">Breakers</h2>
+            <div class="clock"><b id="clock">0.00</b> / 30 s</div>
+          </div>
+          <div class="metric">
+            <span class="name sand">Native RT</span><strong class="sand" id="native">—</strong>
+          </div>
+          <div class="metric">
+            <span class="name sea">WebGPU</span><strong class="sea" id="web">—</strong>
+          </div>
+          <p><strong id="kind">Main view</strong><span id="note"></span></p>
+          <div class="jumps"><button id="peak">Native peak</button><button id="webPeak">Web peak</button></div>
+        </div>
+      </div>
+      <section>
+        <div class="settings">
+          <h2>Drag to inspect a frame</h2>
+          <nav aria-label="Geometry to compare">
+            <button data-field="shore" aria-pressed="false">Coast</button>
+            <button data-field="rock" aria-pressed="false">Rock</button>
+            <button data-field="hull" aria-pressed="false">Boat</button>
+            <button data-field="slots" aria-pressed="false">Slots</button>
+            <button data-field="all" aria-pressed="true">Main view</button>
+          </nav>
+        </div>
+        <div id="graph">
+          <canvas aria-hidden="true"></canvas>
+          <input type="range" id="sample" aria-label="Scrub through the film" min="0" max="1799" step="1" value="0" />
+        </div>
+      </section>
+      <footer>
+        <p>
+          Each line follows one 1920 × 1080 render at the same 1,620 camera and wave samples.
+          The native film is shown above. Faint gaps reflect differences in GPU history and residency.
+          The final three seconds show the ThreeRT outro and carry no scene measurements.
+          These are counts from the main camera, with separate shadow and reflection passes excluded.
+        </p>
+        <div>
+          <a download href="data/film-native.csv">Native CSV ↓</a>
+          <a download href="data/film-web.csv">Web CSV ↓</a>
+          <a href="https://github.com/threert/CoveRT/blob/main/docs/validation.md">Method</a>
+          <a href="assets/CREDITS.txt">Credits</a>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="report.js"></script>
+  </body>
+</html>

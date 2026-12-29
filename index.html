@@ -6,7 +6,13 @@
     <title>CoveRT | ThreeRT</title>
     <link rel="icon" href="assets/cove.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/interface.css" />
-  </head>
+  <meta name="description" content="Explore 9,301 rock instances in a live Three.js scene. Compare the WebGPU and native GPU counts frame by frame."><style>#load {background:linear-gradient(#00121e88,#03111add),url(cover.jpg) center/cover}
+#load a {text-shadow:0 2px 6px #030b10}
+#access {display:flex;flex-wrap:wrap;justify-content:center;gap:12px 23px;margin-top:26px;font-size:14px}
+#access a, .film-nav a {color:#f7f4ed;text-decoration:none}
+#access a:hover, .film-nav a:hover {color:#ffcb91;text-decoration:underline}
+.film-nav {display:flex;gap:20px;margin-left:24px;margin-right:auto;font-size:14px;font-weight:560}
+@media(max-width:1050px),(max-height:530px){.film-nav{display:none}}</style></head>
   <body>
     <canvas id="scene" aria-label="Real-time cove. Drag to look around and scroll to fly."></canvas>
     <div id="load" role="status">
@@ -16,7 +22,7 @@
       </div>
       <div class="progress"><div id="fill"></div></div>
       <p id="status">Loading the cove</p>
-      <a hidden id="watch" href="tour.mp4">Watch the 30-second film</a>
+      <a hidden id="watch" href="tour.mp4">Watch the 30-second film</a><div id="access"><a href="report.html" data-report>Frame data</a><a href="threert://github.com/threert/CoveRT">Open in ThreeRT</a><a href="https://github.com/threert/CoveRT">Source</a></div>
     </div>
     <div id="hud" hidden>
       <div id="shade"></div>
@@ -24,7 +30,7 @@
         <button id="home" title="Restart (R)" aria-label="Restart">
           <img src="assets/cove.svg" alt="" /><b>CoveRT</b>
         </button>
-        <div id="bar">
+        <div class="film-nav"><a href="report.html" data-report>Frame data</a><a href="threert://github.com/threert/CoveRT">Open in ThreeRT</a></div><div id="bar">
           <nav id="layers" aria-label="Geometry view">
             <button id="tour" title="Follow the camera tour">Tour</button>
             <button id="surface" title="Show shaded surfaces">Shaded</button>
@@ -188,7 +194,7 @@
           <p class="source">
             An independent Three.js and ThreeRT study inspired by George Kal’s RaySynapse cove. Rocks and skies by Poly
             Haven (CC0).
-            <!-- measurement viewer -->
+            <a id="report" data-report href="report.html">Compare film frames →</a> · <a href="threert://github.com/threert/CoveRT">Open in ThreeRT</a> · <a href="https://github.com/threert/CoveRT">Source</a>
           </p>
           <p class="source">
             <a
