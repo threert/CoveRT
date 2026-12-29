@@ -51,7 +51,7 @@ try {
   assert.deepEqual(first.ordinary, JSON.parse(await readFile('web/data/meshes.json', 'utf8')));
   await shot('boat');
   await click('audio');
-  await wait(() => document.querySelector('#audio').getAttribute('data-ready') === 'yes');
+  await page.waitForFunction(() => document.querySelector('#audio').getAttribute('data-ready') === 'yes',null,{timeout:35000});
   await click('play');
   await wait((t) => window.cove.state.t > t + 0.11, first.t);
   await key('Space');
@@ -203,7 +203,7 @@ try {
   await lite.locator('#watch').waitFor({ state: 'visible', timeout: 5000 });
   await lite.screenshot({ path: dir + '/fallback.jpg', quality: 94 });
   await lite.locator('#watch').click();
-  await lite.waitForFunction(() => document.querySelector('video')?.duration === 30, null, { timeout: 10000 });
+  await lite.waitForFunction(() => document.querySelector('video')?.duration === 30, null, { timeout: 30000 });
   assert.equal(await lite.evaluate(() => document.querySelector('video')?.videoWidth), 1920);
   await lite.close();
   console.log(

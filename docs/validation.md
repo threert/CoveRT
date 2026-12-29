@@ -4,6 +4,8 @@ The reference MP4 in [web/tour.mp4](../web/tour.mp4) has 1,800 frames at 60 fps.
 
 ## Inspect the shipped evidence
 
+[Open the frame viewer](https://threert.github.io/CoveRT/report.html?frame=1084). Choose a counter, drag the cursor, or use the arrow keys. The two curves show independent runs. The movie shows the native run. **Open live view** takes you to the matching camera and water time in the browser. During the final three seconds the graphics are a title card and have no geometry samples.
+
 Run `npm run check:film` with Node.js 24 before installing anything. It checks the recording digest, shot times, water times, instance arithmetic, cluster capacities and main-view totals. It also finds each peak directly in the CSV. This is a consistency check. To measure the GPU independently, use the steps below.
 
 - [Native film readbacks](../web/data/film-native.csv) and [browser readbacks](../web/data/film-web.csv) use the same frame schedule and 1920 × 1080 output.
@@ -48,4 +50,14 @@ The baked runtime files are in Git. To reproduce them from their source scans, u
 
 ## Delivery
 
-`npm run build` generates the static site in `out/site`. `npm run package` generates the ThreeRT library format in `out/package` using [threert.json](../threert.json). It omits the recorded movie and measurement files. `npm run check:package` verifies the package digests and runs its entry with the matching THREE and TSL globals in a browser harness. This check covers the package payload, not the store or a native install.
+`npm run build` generates the static site in `out/site`. `npm run package` generates the ThreeRT library format in `out/package` using [threert.json](../threert.json). It omits the recorded movie and measurement files. `npm run check:package` verifies the package digests and runs its entry with the matching THREE and TSL globals in a browser harness. Use the installed player to test the native download separately.
+
+`npm run build:site` generates both outputs, with the player package under `out/site/package/v<build>/`. Publish `out/site` as the site root over HTTPS. For a fork, set the package URL in the manifest to the corresponding folder and update the project links. Increase the build number and change the package URL together when you change the package contents.
+
+To test the deployed application against the source tree, set `COVE_URL` to your site without a trailing slash. The report check tests seeking, both traces, the card at the end, and the round trip to the live camera.
+
+```sh
+export COVE_URL=https://threert.github.io/CoveRT
+npm run check:report
+npm run check:browser
+```

@@ -2,11 +2,17 @@
 
 A virtual geometry study built with Three.js r188 and ThreeRT. Fly through a rocky inlet, drag a split across the boat and inspect the GPU-selected clusters on one rock.
 
+[Play in WebGPU](https://threert.github.io/CoveRT/) · [Explore the measured frames](https://threert.github.io/CoveRT/report.html?frame=1084) · [ThreeRT manifest](threert.json)
+
 ![CoveRT fishing boat in the inlet](docs/cover.jpg)
 
 [Watch the 30-second reference film](https://raw.githubusercontent.com/threert/CoveRT/main/web/tour.mp4) · [Verify the counts](docs/validation.md) · [Scene provenance](docs/audit.md) · [Asset credits](web/assets/CREDITS.txt)
 
-## Run it
+## Open in ThreeRT
+
+Choose **Open in ThreeRT** on the [demo page](https://threert.github.io/CoveRT/) or paste `https://github.com/threert/CoveRT` into **Add from GitHub** in the player. The [manifest](threert.json) points to a 172 MiB download with the compiled scene, meshes, textures and sound. The film and measurement files stay on the website.
+
+## Build from source
 
 Use Node.js 24 or newer and Git. The baked meshes and textures are included. The setup script initializes the [pinned ThreeRT submodule](https://github.com/meshy-dev/ThreeRT/tree/9cc2e1e557f11083d059034d7d68761e91767712) and installs its locked dependencies.
 
