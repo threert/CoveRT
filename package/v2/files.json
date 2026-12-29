@@ -1,0 +1,255 @@
+{
+ "format": 1,
+ "name": "CoveRT",
+ "id": "app.threert.cove",
+ "version": "1.0.0",
+ "build": 2,
+ "builtWith": {
+  "sdk": "0.3.0",
+  "three": "0.188.0"
+ },
+ "input": {
+  "keyboard": {
+   "needs": [
+    "input.text",
+    "input.pointer"
+   ]
+  },
+  "touch": {
+   "needs": [
+    "input.touch"
+   ],
+   "controls": "page"
+  },
+  "gamepad": {
+   "needs": [
+    "input.buttons",
+    "input.analog.left",
+    "input.analog.right"
+   ]
+  }
+ },
+ "controls": {
+  "gamepad": "standard"
+ },
+ "guide": {
+  "hint": "Drag to look · C for views · F to return",
+  "start": "Follow the 37-second tour or drag to take control.",
+  "rows": [
+   [
+    "Space",
+    "Play or pause"
+   ],
+   [
+    "WASD / Q E",
+    "Move and climb"
+   ],
+   [
+    "F",
+    "Toggle free flight"
+   ],
+   [
+    "1 – 8",
+    "Jump to a shot"
+   ],
+   [
+    "C / I",
+    "Cycle views or inspect GPU counts"
+   ],
+   [
+    "M / H",
+    "Surf audio or controls"
+   ],
+   [
+    "R",
+    "Restart the tour"
+   ],
+   [
+    "Gamepad A / B",
+    "Pause or return to tour"
+   ],
+   [
+    "Gamepad X / Y",
+    "Cycle views or inspect counts"
+   ]
+  ]
+ },
+ "renderer": "hybrid",
+ "entry": "game.js",
+ "html": "index.html",
+ "resolution": 1080,
+ "hybrid": {
+  "renderScale": 0.6666666666666666,
+  "rayScale": 0.5,
+  "shadowSamples": 1,
+  "aoSamples": 2,
+  "diffuseSamples": 0,
+  "reflectionSamples": 1,
+  "reflectionBounces": 1,
+  "maxTransparentLayers": 4,
+  "maxTransmissionCrossings": 4,
+  "denoiser": "temporal",
+  "upscaler": "auto",
+  "ambientOcclusion": true,
+  "reflections": true,
+  "globalIllumination": false
+ },
+ "hybridV2": {
+  "shadowRayScale": 0.5,
+  "reflectionRayScale": 0.5,
+  "targetFps": 60
+ },
+ "modules": {
+  "game.js": {
+   "sha256": "6c483ca99acffc572b45828ea94d827c4562f87d5ae72ea14662b792966651c5",
+   "length": 1221439,
+   "edits": []
+  }
+ },
+ "files": {
+  "assets/CREDITS.txt": {
+   "bytes": 3162,
+   "sha256": "6adb44e22bb3a1f129d5653306aec92a701c1ea701a4cf8309b19b100afd59ed"
+  },
+  "assets/SOFTWARE.txt": {
+   "bytes": 3700,
+   "sha256": "6acf9157528fa93c4ddd3850fcb18be8bfaafcc041d7ee5105a8267f6f8c2a14"
+  },
+  "assets/boat.bin": {
+   "bytes": 2633908,
+   "sha256": "2e7b88679d8acd0e6d7d338c616f9510db2893ebda57eca8f7db8341d4c3e133"
+  },
+  "assets/boat.jpg": {
+   "bytes": 3872463,
+   "sha256": "b467fa8d2d0248064cd0bb908cc1ea0657df2649e3763478e15ffed720c72ea0"
+  },
+  "assets/boat.json": {
+   "bytes": 1756,
+   "sha256": "daaac61508bd9f6081fb8c5ec20dab5657ed02657cd86040c79e59e56132ab4a"
+  },
+  "assets/boat.used": {
+   "bytes": 1475,
+   "sha256": "e4310be1c8aab992a3d5fd70ad1a6d94dc53326ea04e0b7d73dee83e5bcf0810"
+  },
+  "assets/boulder_01-n.jpg": {
+   "bytes": 2532578,
+   "sha256": "f601371c8131e01ee88010e2825a796657abead7b732e0cd8640cf5e3694eecf"
+  },
+  "assets/boulder_01.bin": {
+   "bytes": 5729720,
+   "sha256": "59eec884ca5eb5ba87b1c0077d4b80b0c8adaa19065c9fe5ac88f9d88b90d891"
+  },
+  "assets/boulder_01.jpg": {
+   "bytes": 1607274,
+   "sha256": "4159efa0e51ad7fe0ae2f4482c135a1f5ec08648f6222a06440b66b74cd6153e"
+  },
+  "assets/boulder_01.json": {
+   "bytes": 1465,
+   "sha256": "0579e16f04e9747d74c5e503ed8ee5c8cd1466f6925759d6d624f125365d6880"
+  },
+  "assets/boulder_01.used": {
+   "bytes": 2547,
+   "sha256": "13fe61d28c3c77c78dba73f368d393a65f73021a3f7c6e14d79beeaa91a96d6a"
+  },
+  "assets/coast.json": {
+   "bytes": 15736,
+   "sha256": "201ccb4126cafeb493781f5c6942d7f2e98b91097d729670f96d972a40af729f"
+  },
+  "assets/coast_land_rocks_03-n.jpg": {
+   "bytes": 650604,
+   "sha256": "a5f6502385d15143a5b4d5b3cd278f70439aed2a4947e07ac400f98ef3a6df62"
+  },
+  "assets/coast_land_rocks_03.bin": {
+   "bytes": 50898448,
+   "sha256": "d1e7964d69da0858f4ce5d6119aca55ddc997ffeeccc0874f98387697f222b46"
+  },
+  "assets/coast_land_rocks_03.jpg": {
+   "bytes": 358177,
+   "sha256": "99d6b47d6c5ece4793bda82165fab312f8f01a5c53437fa7f9325b8ba89ac542"
+  },
+  "assets/coast_land_rocks_03.json": {
+   "bytes": 2175,
+   "sha256": "627457955f27c89939e190e1cecec43686a739f9082817e309c1ff569c4d489a"
+  },
+  "assets/coast_land_rocks_03.used": {
+   "bytes": 48404,
+   "sha256": "98e78cf65e0d1f5dfecbe97dcf8bee8c87bef5beed6bcde48fd3858660531460"
+  },
+  "assets/coast_rocks_05-n.jpg": {
+   "bytes": 912494,
+   "sha256": "e189007f60f115958f5188abed9518e25ed8b46b2ce0a22a988533d7f6ec4273"
+  },
+  "assets/coast_rocks_05.bin": {
+   "bytes": 52515132,
+   "sha256": "392d01f2aeb8998e5d9af32938e7472fb3bab5d6432bd9a03dbc2e96859e533b"
+  },
+  "assets/coast_rocks_05.jpg": {
+   "bytes": 415379,
+   "sha256": "ae02782f1f8506553141e60d21eac8211a10485bedc1d6f5b678b07a87bb433d"
+  },
+  "assets/coast_rocks_05.json": {
+   "bytes": 1896,
+   "sha256": "21b93ffe588353b3213b24cdc702ebaf929892efa7718f241cb850c6904b9776"
+  },
+  "assets/coast_rocks_05.used": {
+   "bytes": 31318,
+   "sha256": "abb74da8eee63077e180dc28d5bfa5b330c701453d491cf8ea1253eadb79a82a"
+  },
+  "assets/coastal_cliff_02-n.jpg": {
+   "bytes": 2093265,
+   "sha256": "dd27696dda89d265ce2c525a0c8975b6b662cef76b830533cb37ba5cf7af4f1f"
+  },
+  "assets/coastal_cliff_02.bin": {
+   "bytes": 47393112,
+   "sha256": "7362aa7ead6c488b98ba732fa699c287104085eafc8c046b1e45b50f2cae735f"
+  },
+  "assets/coastal_cliff_02.jpg": {
+   "bytes": 1129874,
+   "sha256": "bc23de832382de43bdad8594dd94a0090304474c1908249a9d6b21f81d8f3436"
+  },
+  "assets/coastal_cliff_02.json": {
+   "bytes": 1901,
+   "sha256": "e98a0342595170289aa573f32e9d17dc078d5d3cf59db2a593e220f7a6a15665"
+  },
+  "assets/coastal_cliff_02.used": {
+   "bytes": 38169,
+   "sha256": "25295fc14f01f5aec6a15d116d726fba5406eadb8909ceca3fb253bf100055d3"
+  },
+  "assets/cove.svg": {
+   "bytes": 286,
+   "sha256": "686d8b4750fbff903271991d47f0a9fa61640108bc9b4b9fd44fdb7b51873f68"
+  },
+  "assets/interface.css": {
+   "bytes": 15341,
+   "sha256": "04a9825ba49e23ab346c43221cbda8aa6bdafdc6cd12580132a6832962329b22"
+  },
+  "assets/places.bin": {
+   "bytes": 595264,
+   "sha256": "72e121b2d14321af62ea8621e3c943a034bec369d9e1647461cd43da470bb1e7"
+  },
+  "assets/shore.png": {
+   "bytes": 948555,
+   "sha256": "d9fbc23b832379e5e1f706d17640d04900fbeb0a0e1f3dcfdc0f2106f81964cf"
+  },
+  "assets/sky.jpg": {
+   "bytes": 490527,
+   "sha256": "508ef67156c17053c19ae42a6a4467078c0d2cba2a42e18394932bec08bf7bbf"
+  },
+  "assets/surf.mp3": {
+   "bytes": 810188,
+   "sha256": "7a3c9d935a12d4ac21c4e62c4f9658f5330c74b136c9f400e27316fe8ffd78a3"
+  },
+  "assets/swell.png": {
+   "bytes": 3805982,
+   "sha256": "5a3e183197ecf5c4b3fb3176f336a886266cbfd561d7527cf1f1c5f5b871257b"
+  },
+  "game.js": {
+   "bytes": 1221439,
+   "sha256": "6c483ca99acffc572b45828ea94d827c4562f87d5ae72ea14662b792966651c5"
+  },
+  "index.html": {
+   "bytes": 9420,
+   "sha256": "a7d6b7e2cec44a547575705f12b361c41fad4f85350b808590e914f4481e9e18"
+  }
+ }
+}

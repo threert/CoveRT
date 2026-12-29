@@ -1,0 +1,77 @@
+CoveRT
+======
+
+This Three.js scene is an independent reconstruction inspired by the virtual
+geometry demonstration by George Kal / RaySynapse. The coast, camera paths,
+materials, water, particle systems and interface were built for CoveRT.
+No frames, audio or unpublished scene files from that film are included.
+
+Reference
+  https://x.com/georgevibing/status/2137553829398806776
+  https://github.com/georgevibing/raysynapse
+  https://raysynapse.com/docs/progress/#five-runs-in-turns-with-unreal
+
+Fishing boat
+------------
+
+“Old Fishing Boat - Metascan Photogrammetry” © Moshe Caine
+  https://sketchfab.com/moshecaine
+  https://sketchfab.com/3d-models/old-fishing-boat-metascan-photogrammetry-5038686b3c074ebba576b85f0bb48970
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+The downloadable scan, UID 5038686b3c074ebba576b85f0bb48970, was obtained
+through the Objaverse distribution of the original Sketchfab submission.
+  https://huggingface.co/datasets/allenai/objaverse
+
+Changes in CoveRT include isolation from the surrounding grass, alignment,
+colour correction, a new atlas, hull repairs, a keel, hatches, a teak deck,
+glazing, railings, rigging, fenders, lights, hierarchical mesh processing
+and animation on the water. The adapted boat remains available under CC BY 4.0.
+Keep this credit, the licence link and a description of any further changes
+when redistributing it. No endorsement by the artist is implied.
+
+Rock scans and skies
+--------------------
+
+Poly Haven, CC0 1.0 Universal
+  https://polyhaven.com/license
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Boulder 01 — Rico Cilliers
+  https://polyhaven.com/a/boulder_01
+Coastal Cliff 02 — Rob Tuytel
+  https://polyhaven.com/a/coastal_cliff_02
+Coast Rocks 05 — Rob Tuytel
+  https://polyhaven.com/a/coast_rocks_05
+Coast Land Rocks 03 — Rob Tuytel and Rico Cilliers
+  https://polyhaven.com/a/coast_land_rocks_03
+Kloofendal Overcast (Pure Sky) — Greg Zaal
+  https://polyhaven.com/a/kloofendal_overcast_puresky
+Citrus Orchard (Pure Sky) — Dimitrios Savva and Jarod Guest
+  https://polyhaven.com/a/citrus_orchard_puresky
+
+The rock scans were recentered, clustered, colour graded, combined with
+occlusion maps and instanced. The two skies were blended and graded for dusk.
+The wave, spray and shoreline textures were generated for this scene.
+
+Software
+--------
+
+ThreeRT — Meshy LLC, MIT
+  https://github.com/meshy-dev/ThreeRT/tree/9cc2e1e557f11083d059034d7d68761e91767712
+three.js r188 — three.js authors, MIT
+  https://github.com/mrdoob/three.js/tree/r188
+The full notices are in SOFTWARE.txt next to this file.
+
+Sound
+-----
+
+Original, non-musical sea ambience generated for CoveRT with OpenAI Sound.
+Level automation, a filtered second wave and a crossfaded loop were added.
+No sound from the reference video is used.
+
+The accompanying reference film includes an original acoustic score made
+with OpenAI Sound and the standard ThreeRT HybridRenderer end card. The
+software license covers the project code. It does not grant trademark
+rights or relicense the accompanying film, brand art or third-party assets.

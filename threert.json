@@ -1,0 +1,92 @@
+{
+  "name": "CoveRT",
+  "id": "app.threert.cove",
+  "version": "1.0.0",
+  "build": 2,
+  "description": "Explore virtual geometry on a rocky coast in Three.js. Compare shaded surfaces with live meshlet selection.",
+  "root": "web",
+  "entry": "web/start.ts",
+  "html": "web/page.html",
+  "assets": "web/assets",
+  "icon": "icon.png",
+  "renderer": "hybrid",
+  "hybrid": {
+    "quality": "medium",
+    "denoiser": "temporal",
+    "upscaler": "auto",
+    "ambientOcclusion": true,
+    "reflections": true,
+    "globalIllumination": false,
+    "aoSamples": 2,
+    "shadowSamples": 1,
+    "reflectionRayScale": 0.5,
+    "reflectionSamples": 1,
+    "shadowRayScale": 0.5,
+    "targetFps": 60
+  },
+  "resolution": 1080,
+  "input": {
+    "keyboard": {
+      "needs": [
+        "input.text",
+        "input.pointer"
+      ]
+    },
+    "touch": {
+      "needs": [
+        "input.touch"
+      ],
+      "controls": "page"
+    },
+    "gamepad": {
+      "needs": [
+        "input.buttons",
+        "input.analog.left",
+        "input.analog.right"
+      ]
+    }
+  },
+  "guide": {
+    "hint": "Drag to look · C for views · F to return",
+    "start": "Follow the 37-second tour or drag to take control.",
+    "rows": [
+      [
+        "Space",
+        "Play or pause"
+      ],
+      [
+        "WASD / Q E",
+        "Move and climb"
+      ],
+      [
+        "F",
+        "Toggle free flight"
+      ],
+      [
+        "1 – 8",
+        "Jump to a shot"
+      ],
+      [
+        "C / I",
+        "Cycle views or inspect GPU counts"
+      ],
+      [
+        "M / H",
+        "Surf audio or controls"
+      ],
+      [
+        "R",
+        "Restart the tour"
+      ],
+      [
+        "Gamepad A / B",
+        "Pause or return to tour"
+      ],
+      [
+        "Gamepad X / Y",
+        "Cycle views or inspect counts"
+      ]
+    ]
+  },
+  "package": "https://threert.github.io/CoveRT/package/v2/"
+}
