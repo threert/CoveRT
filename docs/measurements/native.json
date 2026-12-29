@@ -1,0 +1,119 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "rate": 30,
+  "source": 3675958927,
+  "instances": 9301,
+  "path": "ThreeRT Hybrid",
+  "renderWidth": 1920,
+  "renderHeight": 1080,
+  "overview": {
+    "n": 1110,
+    "coastMax": 2526038,
+    "peakAt": 23.833333333333332,
+    "minRock": 0,
+    "maxRock": 46685,
+    "maxHull": 31180,
+    "maxSlots": 2756096,
+    "maxUsed": 2526038,
+    "clipped": 0
+  },
+  "chapters": [
+    {
+      "from": 0,
+      "n": 110,
+      "coastMax": 1037204,
+      "peakAt": 0.23333333333333334,
+      "minRock": 0,
+      "maxRock": 3297,
+      "maxHull": 17733,
+      "maxSlots": 1131520,
+      "maxUsed": 1037204,
+      "clipped": 0
+    },
+    {
+      "from": 3.65,
+      "n": 120,
+      "coastMax": 706393,
+      "peakAt": 3.8666666666666667,
+      "minRock": 2294,
+      "maxRock": 7596,
+      "maxHull": 30267,
+      "maxSlots": 801152,
+      "maxUsed": 734563,
+      "clipped": 0
+    },
+    {
+      "from": 7.65,
+      "n": 178,
+      "coastMax": 1392202,
+      "peakAt": 12.966666666666667,
+      "minRock": 0,
+      "maxRock": 7596,
+      "maxHull": 30651,
+      "maxSlots": 1555456,
+      "maxUsed": 1422486,
+      "clipped": 0
+    },
+    {
+      "from": 13.6,
+      "n": 192,
+      "coastMax": 489353,
+      "peakAt": 13.8,
+      "minRock": 7596,
+      "maxRock": 44498,
+      "maxHull": 0,
+      "maxSlots": 529408,
+      "maxUsed": 489353,
+      "clipped": 0
+    },
+    {
+      "from": 20,
+      "n": 110,
+      "coastMax": 72150,
+      "peakAt": 20,
+      "minRock": 39781,
+      "maxRock": 46685,
+      "maxHull": 0,
+      "maxSlots": 76480,
+      "maxUsed": 72150,
+      "clipped": 0
+    },
+    {
+      "from": 23.65,
+      "n": 115,
+      "coastMax": 2526038,
+      "peakAt": 23.833333333333332,
+      "minRock": 0,
+      "maxRock": 0,
+      "maxHull": 0,
+      "maxSlots": 2756096,
+      "maxUsed": 2526038,
+      "clipped": 0
+    },
+    {
+      "from": 27.5,
+      "n": 125,
+      "coastMax": 1554652,
+      "peakAt": 27.666666666666668,
+      "minRock": 0,
+      "maxRock": 0,
+      "maxHull": 30604,
+      "maxSlots": 1738240,
+      "maxUsed": 1584471,
+      "clipped": 0
+    },
+    {
+      "from": 31.65,
+      "n": 160,
+      "coastMax": 1727664,
+      "peakAt": 36.96666666666667,
+      "minRock": 2294,
+      "maxRock": 7596,
+      "maxHull": 31180,
+      "maxSlots": 1905472,
+      "maxUsed": 1738180,
+      "clipped": 0
+    }
+  ]
+}

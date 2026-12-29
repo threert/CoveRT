@@ -1,0 +1,51 @@
+# Reproduce the result
+
+The reference MP4 in [web/tour.mp4](../web/tour.mp4) has 1,800 frames at 60 fps. Only frames 0–1619 are the 3D scene. Its [SHA-256 and timing](../film/reference.json) identify the exact export. No recording is needed for the live renderer.
+
+## Inspect the shipped evidence
+
+Run `npm run check:film` with Node.js 24 before installing anything. It checks the recording digest, shot times, water times, instance arithmetic, cluster capacities and main-view totals. It also finds each peak directly in the CSV. This is a consistency check. To measure the GPU independently, use the steps below.
+
+- [Native film readbacks](../web/data/film-native.csv) and [browser readbacks](../web/data/film-web.csv) use the same frame schedule and 1920 × 1080 output.
+- Each CSV row stores frame index, film time, camera time, sea time, selected triangles on the hero rock, boat and coast, selected clusters, capacity, ordinary triangles and main-view triangles. The hero rock is already included in the coast.
+- [Source counts](../web/assets/coast.json) sum each part's instance count times the number of triangles in its source scan. The boat is separate. Each selected cluster has up to 64 triangle slots. [meter.ts](../src/meter.ts) reads the queue and looks up the used length per cluster, excluding empty slots. Each run rejects clipped or missing readbacks. This uses Three r188 internals and must be rechecked before an engine upgrade.
+- [Ordinary geometry](../web/data/meshes.json) contributes 384,868 triangles. The formula is `main = shore + hull + regular`. At frame 1,084 the recorded result is 2,061,061 + 0 + 384,868 = 2,445,929. It excludes separate reflection, shadow, depth and ray tracing work. These figures do not count visible pixels or all renderer passes.
+- The separate 37-second extended tour has [web](../web/data/web.csv) and [native](../web/data/native.csv) traces sampled at 30 Hz. Its cuts, warm-up history and peaks differ from the shorter film.
+
+## Render a fresh trace
+
+```sh
+npm run setup
+npm run typecheck
+npm test
+npm run check:package
+npm start
+```
+
+Open another terminal at the project root. The browser checks use an installed Chromium browser with WebGPU. Set `BROWSER_BIN` to the executable if needed. The default URL is http://127.0.0.1:4287. Use `COVE_URL` to check a different server.
+
+```sh
+npm run check:browser
+npm run profile:film
+npm run check:film -- out/film-web/film-web.csv
+```
+
+The browser run performs a real indirect meshlet draw and reads back a test pixel. It then waits for a fresh queue sample after every scene frame and rejects requests for any MP4 or CSV. [Shot selection](../film/plan.mjs) includes warm-up frames and the second boat pass. The raw queue samples remain in the output directory. Use `npm run live:web` for real-time frame timing instead.
+
+For native reproduction install ThreeRT's desktop prerequisites, including Rust. Capture writes several GB of PNGs. Use a fresh directory via `RESULTS` for each run.
+
+```sh
+npm run native:check -- --high --query="frame=1084&stats"
+npm run record:film
+npm run check:film -- out/film-native/film-native.csv
+```
+
+The capture defaults to hardware ray queries and verifies the active renderer. Pass `-- --allow-raster` to record a separately identified raster run. The script does not read the reference movie or recorded counts. The final composition uses the fresh PNGs and fresh measured peak. Lighting and the exact queue contents can vary with residency, driver, resolution and GPU. Seeking to an isolated pose skips prior occlusion history. Compare the distributions and individual poses. Fresh frame hashes may differ.
+
+## Rebuild assets
+
+The baked runtime files are in Git. To reproduce them from their source scans, use a separate checkout and run `npm run fetch`, `npm run fetch -- --check`, `npm run bake` and `npm run build`. [The source lock](../tools/sources.lock.json) pins the URLs, lengths and SHA-256 checksums. Check [the licenses](../web/assets/CREDITS.txt) before redistribution. Re-record traces if geometry changes.
+
+## Delivery
+
+`npm run build` generates the static site in `out/site`. `npm run package` generates the ThreeRT library format in `out/package` using [threert.json](../threert.json). It omits the recorded movie and measurement files. `npm run check:package` verifies the package digests and runs its entry with the matching THREE and TSL globals in a browser harness. This check covers the package payload, not the store or a native install.

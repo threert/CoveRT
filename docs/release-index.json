@@ -1,0 +1,46 @@
+{
+  "tag": "v0.1.0-alpha.13",
+  "url": "https://github.com/georgevibing/raysynapse/releases/tag/v0.1.0-alpha.13",
+  "archives": [
+    {
+      "name": "raysynapse-0.1.0-alpha.13-vcpkg.zip",
+      "digest": "sha256:512b2904ed6bc9e667a058f825a10681c24ce36368c9e7dc14bce5431b8fe28b",
+      "files": 14,
+      "candidates": [],
+      "text": []
+    },
+    {
+      "name": "raysynapse-0.1.0-alpha.13-web.zip",
+      "digest": "sha256:3aa9f12aa3cdc3c0eea75b208640d3414ad16db8bce337925f04f5060ac1d657",
+      "files": 38,
+      "candidates": [],
+      "text": []
+    },
+    {
+      "name": "raysynapse-0.1.0-alpha.13-sdk.tar.gz",
+      "digest": "sha256:78e574079088f8ff84a1dac1f73b34458bf400cf8975f28b0c0cb321eaf7dab1",
+      "files": 883,
+      "candidates": [],
+      "text": []
+    },
+    {
+      "name": "raysynapse-0.1.0-alpha.13-npm.tgz",
+      "digest": "sha256:4fa3b115f1e09792b71d894464c20a225379c85ae8bfd1a5f22db23c9a8257bb",
+      "files": 330,
+      "candidates": [],
+      "text": []
+    },
+    {
+      "name": "raysynapse-0.1.0-alpha.13-source.zip",
+      "digest": "sha256:cccfa15dd2b7d1db8b202c1789db2acaa05b9da7e5f84bc270be186a33849e1d",
+      "files": 2564,
+      "candidates": [
+        "examples/first-words/shore.hpp",
+        "examples/worlds/fjord/boat.glb"
+      ],
+      "text": [
+        "docs/progress.md"
+      ]
+    }
+  ]
+}

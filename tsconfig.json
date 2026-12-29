@@ -1,0 +1,9 @@
+{
+  "extends": "./engine/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "@webgpu/types"],
+    "typeRoots": ["./engine/node_modules/@types", "./engine/node_modules"],
+    "lib": ["es2023", "dom", "dom.iterable"]
+  },
+  "include": ["src", "web/*.ts", "tests", "engine/packages/three/src/virtual/addons.d.ts"]
+}

@@ -1,0 +1,29 @@
+{
+  "meshes": [
+    {
+      "name": "Cloud deck",
+      "triangles": 2208
+    },
+    {
+      "name": "Gulls over the inlet",
+      "triangles": 204
+    },
+    {
+      "name": "Inlet / wind sea",
+      "triangles": 373248
+    },
+    {
+      "name": "Sea spray / lip",
+      "triangles": 1360
+    },
+    {
+      "name": "Sea spray / mist",
+      "triangles": 664
+    },
+    {
+      "name": "Sea spray / spume",
+      "triangles": 7184
+    }
+  ],
+  "triangles": 384868
+}

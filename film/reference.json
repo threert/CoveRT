@@ -1,0 +1,24 @@
+{
+  "fps": 60,
+  "duration": 30,
+  "videoFrames": 1800,
+  "verifiedMainFrames": 1620,
+  "matchingEndCardFrames": 180,
+  "sourceTriangles": 3675958927,
+  "instances": 9301,
+  "peakMainViewTriangles": 2445929,
+  "peakAt": 18.066666666666666,
+  "audioHz": 48000,
+  "audioSamples": 1440000,
+  "bytes": 49276206,
+  "sha256": "9318b582a4debc39ef2d2bcf9f13b7b5d1ff5246fefbec90e69f0c1327db509b",
+  "sceneMotionSpikes": 0,
+  "sixSecondFrameDifference": {
+    "first": 12.934012345679012,
+    "final": 3.2678086419753085,
+    "averageOfNeighbors": 3.161111111111111
+  },
+  "audioMatchesReviewedMix": true,
+  "integratedLUFS": -15.6,
+  "truePeak": -4.1
+}

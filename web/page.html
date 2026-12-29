@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CoveRT | ThreeRT</title>
+    <link rel="icon" href="assets/cove.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/interface.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Real-time cove. Drag to look around and scroll to fly."></canvas>
+    <div id="load" role="status">
+      <div id="start">
+        <img class="symbol" src="assets/cove.svg" alt="" /><b>CoveRT</b>
+        <div class="strap">THREE.JS &nbsp; / &nbsp; THREERT</div>
+      </div>
+      <div class="progress"><div id="fill"></div></div>
+      <p id="status">Loading the cove</p>
+      <a hidden id="watch" href="tour.mp4">Watch the 30-second film</a>
+    </div>
+    <div id="hud" hidden>
+      <div id="shade"></div>
+      <header class="panel">
+        <button id="home" title="Restart (R)" aria-label="Restart">
+          <img src="assets/cove.svg" alt="" /><b>CoveRT</b>
+        </button>
+        <div id="bar">
+          <nav id="layers" aria-label="Geometry view">
+            <button id="tour" title="Follow the camera tour">Tour</button>
+            <button id="surface" title="Show shaded surfaces">Shaded</button>
+            <button id="clusters" title="Color each cluster">Clusters</button>
+            <button id="split" title="Drag the divider to compare">Split</button>
+            <button id="rock" title="Isolate the foreground rock">Rock</button>
+          </nav>
+          <div id="tools">
+            <button id="measure" title="Live counts (I)" aria-label="Live counts">
+              <svg viewBox="0 0 24 24"><path d="M3 20h18M5 16v-5m5 5V4m5 12V8m5 8v-3" /></svg>
+            </button>
+            <button id="help" title="Controls and credits (?)" aria-label="Controls and credits">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.3" />
+                <path d="M9 9a3 3 0 1 1 5.15 2.09C12.97 12.32 12 12.29 12 14m0 3h.01" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div id="divider" hidden>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M100 0 0 100" vector-effect="non-scaling-stroke" />
+        </svg>
+        <button id="slide" aria-label="Drag the divider" title="Move the split">
+          <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5" /></svg>
+        </button>
+      </div>
+      <section id="number" hidden>
+        <div id="unit" class="eyebrow"></div>
+        <div class="value"><strong id="drawn">—</strong><span id="what">drawn</span></div>
+        <div id="against"></div>
+      </section>
+      <aside id="stats" hidden>
+        <div class="stathead"><b id="path"></b><span id="rate"></span></div>
+        <dl>
+          <dt>Source triangles</dt>
+          <dd id="source"></dd>
+          <dt>Rock instances</dt>
+          <dd id="copies"></dd>
+          <dt>Coast</dt>
+          <dd id="coastcount"></dd>
+          <dt>Of which, one rock</dt>
+          <dd id="focuscount"></dd>
+          <dt>Boat</dt>
+          <dd id="boatcount"></dd>
+          <dt>Other geometry</dt>
+          <dd id="others"></dd>
+          <dt>Main view</dt>
+          <dd id="allcount"></dd>
+          <dt>Coast + boat clusters</dt>
+          <dd id="clusterCount"></dd>
+          <dt>Slots incl. padding</dt>
+          <dd id="slots"></dd>
+          <dt>Resident geometry</dt>
+          <dd id="used"></dd>
+          <dt>Resolution</dt>
+          <dd id="pixels"></dd>
+        </dl>
+        <small id="foot">Waiting for GPU counts.</small>
+      </aside>
+      <section id="caption" lang="en">
+        <div class="eyebrow" id="topic"></div>
+        <h1 id="captionTitle"></h1>
+        <p id="captionText"></p>
+      </section>
+      <section id="signature" hidden>
+        <div><img class="symbol" alt="" src="assets/cove.svg" /><b>CoveRT</b></div>
+        <p>Three.js <span>×</span> ThreeRT</p>
+        <small>Real-time virtual geometry</small>
+      </section>
+      <small id="credit" hidden>Boat scan © Moshe Caine · CC BY 4.0 · Adapted</small>
+      <section id="deck" class="panel" aria-label="Controls">
+        <div id="track">
+          <div id="rail">
+            <div id="elapsed"></div>
+            <div id="ticks"></div>
+            <i id="handle"></i>
+          </div>
+          <input type="range" id="scrub" aria-label="Tour position" min="0" max="37" step="0.001" value="0" />
+        </div>
+        <footer>
+          <div class="row">
+            <button id="play" aria-label="Pause" title="Play or pause (Space)">
+              <svg id="pauseicon" viewBox="0 0 24 24">
+                <path d="M8 5v14m8-14v14" stroke-width="3.6" stroke-linecap="butt" />
+              </svg>
+              <svg id="playicon" viewBox="0 0 24 24"><path d="M7 4.5 19.5 12 7 19.5Z" fill="currentColor" /></svg>
+            </button>
+            <button id="prev" aria-label="Previous shot" title="Previous shot (,)">
+              <svg viewBox="0 0 24 24"><path d="M5.5 5v14M18 5 8.5 12l9.5 7Z" /></svg>
+            </button>
+            <button id="next" aria-label="Next shot" title="Next shot (.)">
+              <svg viewBox="0 0 24 24"><path d="M18.5 5v14M6 5l9.5 7-9.5 7Z" /></svg>
+            </button>
+            <div id="time"><b id="stamp">00:00</b><span> / 00:37</span></div>
+            <div class="chapter"><b id="ordinal">01</b> <span id="name"></span></div>
+          </div>
+          <div class="row">
+            <button id="audio" aria-pressed="false" title="Enable surf (M)" aria-label="Enable surf">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 9h4l5-4v14l-5-4H3z" />
+                <path id="muted" d="m16 10 5 5m-5 0 5-5" />
+                <path id="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+              </svg>
+            </button>
+            <button id="speed" title="Playback speed">1×</button>
+            <button id="fly" title="Switch between tour and free flight (F)">
+              <svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.1 10.1l8.2 2.6 2.6 8.2Z" /></svg
+              ><span id="flylabel">Fly</span><kbd>F</kbd>
+            </button>
+            <button id="hide" title="Hide controls. Press H or tap to restore." aria-label="Hide controls">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 3l18 18M9 5.5q8-2 13 6.5l-2.2 3.1M5.8 6.9Q3.6 8.7 2 12q6 10.6 15 5.6M9.6 9.6a3.4 3.4 0 0 0 4.8 4.8"
+                />
+              </svg>
+            </button>
+            <button id="expand" title="Full screen" aria-label="Full screen">
+              <svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5" /></svg>
+            </button>
+          </div>
+        </footer>
+      </section>
+      <div id="hint" hidden>Drag to look · Scroll to fly · WASD to move · Q / E for height · F to return</div>
+      <div id="dialog" hidden>
+        <article role="dialog" aria-modal="true" aria-labelledby="guide">
+          <button id="close" title="Close" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+          <div class="eyebrow">COVERT &nbsp; / &nbsp; THREERT</div>
+          <h2 id="guide">Explore the cove</h2>
+          <p>
+            37
+            seconds, eight shots. Drag to steer, scroll or pinch to move. Choose Split and drag the divider to compare the shaded surface and its clusters.
+          </p>
+          <dl class="keys">
+            <dt>Play or pause</dt>
+            <dd><kbd>Space</kbd></dd>
+            <dt>Jump to a shot</dt>
+            <dd><kbd>1 – 8</kbd></dd>
+            <dt>Cycle views</dt>
+            <dd><kbd>C</kbd></dd>
+            <dt>GPU counts</dt>
+            <dd><kbd>I</kbd></dd>
+            <dt>Toggle free flight</dt>
+            <dd><kbd>F</kbd></dd>
+            <dt>Move and climb</dt>
+            <dd><kbd>W A S D</kbd> <kbd>Q E</kbd></dd>
+            <dt>Fly faster</dt>
+            <dd><kbd>Shift</kbd></dd>
+            <dt>Toggle controls</dt>
+            <dd><kbd>H</kbd></dd>
+            <dt>Surf audio</dt>
+            <dd><kbd>M</kbd></dd>
+            <dt>Restart</dt>
+            <dd><kbd>R</kbd></dd>
+            <dt>Back</dt>
+            <dd><kbd>Esc</kbd></dd>
+          </dl>
+          <p class="source">
+            An independent Three.js and ThreeRT study inspired by George Kal’s RaySynapse cove. Rocks and skies by Poly
+            Haven (CC0).
+            <!-- measurement viewer -->
+          </p>
+          <p class="source">
+            <a
+              href="https://sketchfab.com/3d-models/old-fishing-boat-metascan-photogrammetry-5038686b3c074ebba576b85f0bb48970"
+              target="_blank"
+              rel="noopener"
+              >Old Fishing Boat – Metascan Photogrammetry</a
+            >
+            © <a href="https://sketchfab.com/moshecaine" target="_blank" rel="noopener">Moshe Caine</a>, <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener"
+              >CC BY 4.0</a
+            >. Cleaned and recolored with new hull, cabin and rigging. <a href="assets/CREDITS.txt" target="_blank" rel="noopener"
+              >Full credits</a
+            >
+          </p>
+        </article>
+      </div>
+    </div>
+  </body>
+</html>
