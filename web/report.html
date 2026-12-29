@@ -399,7 +399,25 @@
       }
 
       #player {
+        position: relative;
         min-width: 0;
+      }
+      #buffering {
+        position: absolute;
+        inset: 0 0 40px;
+        border-radius: 13px;
+        display: grid;
+        place-content: center;
+        color: #f7f4ee;
+        background: #07121ccf;
+        font-size: 14px;
+        font-weight: 550;
+        letter-spacing: .01em;
+        text-shadow: 0 1px 6px #00101a;
+        pointer-events: none;
+      }
+      #buffering[hidden] {
+        display: none;
       }
       #player:fullscreen {
         background: #030a0d;
@@ -585,6 +603,7 @@
             src="tour.mp4"
             aria-label="CoveRT native render, 30 seconds with English captions and music"
           ></video>
+          <div id="buffering" role="status" hidden></div>
           <div id="transport" role="group" aria-label="Film controls" hidden>
             <button id="run" title="Play or pause (Space)" aria-label="Play">
               <svg id="playIcon" viewBox="0 0 20 20"><path d="M4 2v16l14-8z" /></svg
@@ -664,6 +683,6 @@
         </div>
       </footer>
     </main>
-    <script type="module" src="report.js"></script>
+    <script type="module" src="report.js?v=2"></script>
   </body>
 </html>

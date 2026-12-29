@@ -3,6 +3,8 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { openBrowser, origin, observe } from './browser.mjs';
 import { filmFrame } from '../src/cut.ts';
 const browser = await openBrowser();
+const remote = !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(origin);
+const mediaTimeout = remote ? 90000 : 15000;
 const rows = await Promise.all(
   ['native', 'web'].map(async (path) =>
     (await readFile('web/data/film-' + path + '.csv', 'utf8'))
@@ -23,7 +25,9 @@ try {
     await page.goto(origin + '/report.html?t=' + t,{waitUntil:'domcontentloaded',timeout:60000});
     await page.waitForFunction(
       () =>
-        !document.querySelector('#transport').hidden && document.querySelector('video').readyState >= 2
+        !document.querySelector('#transport').hidden && document.querySelector('video').readyState >= 2,
+      null,
+      { timeout: mediaTimeout }
     );
     assert.ok(await page.locator('#error').isHidden());
   };
@@ -31,10 +35,10 @@ try {
     await page.waitForFunction(
       (n) => {
         const v = document.querySelector('video');
-        return v.paused && !v.seeking && Math.abs(v.currentTime * 60 - n) < 0.25;
+        return v.readyState >= 2 && v.paused && !v.seeking && document.querySelector('#buffering').hidden && Math.abs(v.currentTime * 60 - n) < 0.25;
       },
       i,
-      { timeout: 15000 }
+      { timeout: mediaTimeout }
     );
     const num = (n) => n.toLocaleString('en-US');
     assert.equal(await page.locator('#sample').inputValue(), String(i));
@@ -100,7 +104,7 @@ try {
   await page.waitForFunction(
     () => window.cove?.state?.frame > 15 && document.querySelector('#load').hidden,
     null,
-    { timeout: 60000 }
+    { timeout: Math.max(60000, mediaTimeout) }
   );
   const state = await page.evaluate(() => ({
     paused: window.cove.state.paused,
@@ -110,7 +114,7 @@ try {
   assert.deepEqual(state, { paused: true, t: filmFrame(1084).t, stats: true });
   await page.keyboard.press('Shift+Slash');
   await page.click('#report');
-  await page.waitForFunction(()=>document.querySelector('#native')?.textContent!=='—' && document.querySelector('video')?.readyState>=2);
+  await page.waitForFunction(()=>document.querySelector('#native')?.textContent!=='—' && document.querySelector('video')?.readyState>=2, null,{timeout:mediaTimeout});
   await check(1084, 10);
   assert.deepEqual(errors, []);
   console.log(

@@ -2,7 +2,7 @@
   "name": "CoveRT",
   "id": "app.threert.cove",
   "version": "1.0.0",
-  "build": 3,
+  "build": 4,
   "description": "Explore virtual geometry on a rocky coast in Three.js. Compare shaded surfaces with live meshlet selection.",
   "root": "web",
   "entry": "web/start.ts",
@@ -88,5 +88,5 @@
       ]
     ]
   },
-  "package": "https://threert.github.io/CoveRT/package/v3/"
+  "package": "https://threert.github.io/CoveRT/package/v4/"
 }

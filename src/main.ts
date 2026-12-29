@@ -15,6 +15,16 @@ import { hud } from './hud.ts';
 import { LENGTH } from './tour.ts';
 import { filmFrame, type Take } from './cut.ts';
 
+// The player supplies its own hybrid WebGPURenderer, including the user's
+// ray-tracing switch. Installing another pass would bypass that switch.
+// The standalone web and desktop builds construct the SDK renderer here.
+declare const __THREERT__: boolean;
+const Renderer = typeof __THREERT__ !== 'undefined' && __THREERT__ ? T.WebGPURenderer : HybridRenderer;
+type SceneRenderer = T.WebGPURenderer & {
+  readonly hybridStats?: HybridRenderer['hybridStats'];
+  getHybridStats?(): HybridRenderer['hybridStats'];
+};
+
 const options = new URLSearchParams((globalThis as { coveQuery?: string }).coveQuery ?? location.search);
 function status(s: string, pct?: number) {
   const el = document.getElementById('status');
@@ -79,7 +89,7 @@ async function start() {
     await probeMeshlet();
     console.log('[CoveRT] Meshlet indirect draw and pixel check passed');
   }
-  const renderer = new HybridRenderer({
+  const settings: ConstructorParameters<typeof HybridRenderer>[0] = {
     canvas,
     antialias: false,
     requiredLimits: await limits(),
@@ -97,7 +107,9 @@ async function start() {
       shadowSamples: high ? 2 : 1,
       reflectionRayScale: high ? 1 : 0.5,
     },
-  });
+  };
+  const renderer: SceneRenderer = new Renderer(settings);
+  const lighting = () => renderer.hybridStats ?? renderer.getHybridStats?.();
   await renderer.init();
   const device = (renderer.backend as unknown as { device: GPUDevice }).device;
   const hw = typeof (device as GPUDevice & { createRayScene?: unknown }).createRayScene === 'function';
@@ -201,7 +213,7 @@ async function start() {
     ui.render({
       frame,
       fps,
-      ray: !!renderer.hybridStats?.active,
+      ray: !!lighting()?.active,
       width: canvas.width,
       height: canvas.height,
       slots: counts.slots,
@@ -238,8 +250,8 @@ async function start() {
         slots: counts.slots,
         sample: counts.sample,
         stats: store.stats,
-        rt: renderer.hybridStats?.active,
-        reason: renderer.hybridStats?.rasterReason,
+        rt: lighting()?.active,
+        reason: lighting()?.rasterReason,
       };
     },
     seek: director.seek,

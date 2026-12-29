@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { join, resolve, sep } from 'node:path';
 import { once } from 'node:events';
 import { build } from 'esbuild';
+import { nativeThree } from '../engine/android/tools/three-plugin.ts';
 import { staticSite } from './serve.mjs';
 import { openBrowser, observe } from './browser.mjs';
 
@@ -27,21 +28,18 @@ const module = await readFile(join(root, manifest.entry), 'utf8');
 assert.equal(manifest.modules[manifest.entry].length, module.length);
 assert.equal(manifest.modules[manifest.entry].sha256, manifest.files[manifest.entry].sha256);
 const html = await readFile(join(root, manifest.html), 'utf8');
+// Build the matching player renderer. The package should use it directly.
+// A second wrapper can keep tracing after the player turns tracing off.
 const globals = await build({
-  stdin: {
-    contents: `
-  import * as THREE from 'three/webgpu';
-  import * as TSL from 'three/tsl';
-  globalThis.THREE=THREE;
-  globalThis.TSL=TSL;
-`,
-    resolveDir: resolve('.'),
-  },
+  entryPoints: ['engine/android/runtime/three-hybrid.ts'],
   bundle: true,
   minify: true,
   write: false,
   format: 'iife',
-  target: 'es2022',
+  platform: 'browser',
+  target: 'es2020',
+  define: { __DEVELOPMENT__: 'false', 'process.env.NODE_ENV': '"production"' },
+  plugins: [nativeThree()],
 });
 const server = await staticSite(root);
 const browser = await openBrowser();
@@ -60,6 +58,10 @@ try {
   // The package reader takes markup as supplied, then the one module named in files.json.
   assert.doesNotMatch(html, /<script\b/i);
   await page.goto(base + '/');
+  await page.evaluate((game) => {
+    window.__boot = { game, package: game, rayTracing: true };
+    window.__threertGpuCanvas = document.getElementById('scene');
+  }, manifest);
   await page.addScriptTag({ content: globals.outputFiles[0].text });
   await page.addScriptTag({ url: base + '/' + manifest.entry, type: 'module' });
   await page.waitForFunction(
@@ -67,6 +69,15 @@ try {
     null,
     { timeout: 70000 }
   );
+  const renderer = await page.evaluate(() => {
+    const r = window.__threeRTRenderer;
+    const plain = r?.constructor === window.THREE.WebGPURenderer;
+    window.__rayTracingApply(false);
+    const disabled = r?.rayTracing?.enabled === false;
+    window.__rayTracingApply(true);
+    return { plain, disabled, enabled: r?.rayTracing?.enabled };
+  });
+  assert.deepEqual(renderer, { plain: true, disabled: true, enabled: true });
   await page.locator('#rock').click();
   await page.waitForFunction(() => window.cove.state.sample?.rock > 0 && window.cove.state.mode === 'rock');
   const state = await page.evaluate(() => window.cove.state);

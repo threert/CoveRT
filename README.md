@@ -30,7 +30,7 @@ For a native window, install the [ThreeRT build prerequisites](https://github.co
 
 ## What to check
 
-Four scanned rock meshes are placed 9,301 times, giving **3,675,958,927 source triangles** when expanded by instance. Geometry is shared. The boat adds 37,461 source triangles. The shaded view and cluster overlay use the same geometry. The colors come from the actual selected triangles and instances.
+Four scanned rock meshes are placed 9,301 times, giving **3,675,958,927 source triangles** when expanded by instance. The four shared meshes contain 2,877,785 triangles in total. The boat adds 37,461 source triangles. The shaded view and cluster overlay use the same geometry. The colors come from the actual selected triangles and instances.
 
 | Main camera view at 1920 × 1080 | Peak triangles | Frame in the film |
 | --- | ---: | ---: |
@@ -60,7 +60,7 @@ Use `?frame=0` through `?frame=1619` to inspect a film pose, `?t=5.7` to pause t
 - [Renderer and frame loop](src/main.ts), [coast](src/rocks.ts), [virtual assets](src/resources.ts), [cluster coloring](src/light.ts).
 - [GPU readback](src/meter.ts), [ordinary geometry](src/inventory.ts), [camera](src/tour.ts), [controls](src/pilot.ts).
 - [Water](src/sea.ts), [wave spectrum](src/swell.ts), [boat](src/boat.ts), [spray](src/spray.ts) and [gulls](src/gulls.ts).
-- [Film capture](film/capture.mjs), [browser replay](film/profile.mjs), [offline titles](film/Titles.swift) and [verification](film/verify.mjs).
+- [Film capture](film/capture.mjs), [browser replay](film/profile.mjs), [offline titles](film/Titles.swift), [verification](film/verify.mjs) and [film assembly](film/assemble.sh).
 
 ## Origin and licenses
 
